@@ -1,0 +1,73 @@
+name: assemble
+# Collect frames from several earlier runs, splice the newer ones over the base, encode the mp4.
+on:
+  workflow_dispatch:
+    inputs:
+      base_run:
+        description: "run id with frames-N artifacts (the 9 good shots)"
+        required: true
+      part_run_1:
+        description: "run id with part-* artifacts (halves)"
+        default: ""
+      part_run_2:
+        description: "run id with part-* artifacts"
+        default: ""
+      part_run_3:
+        description: "run id with part-* artifacts"
+        default: ""
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Base frames
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.inputs.base_run }}
+          pattern: frames-*
+          path: out/frames
+          merge-multiple: true
+      - name: Parts run 1
+        if: github.event.inputs.part_run_1 != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.inputs.part_run_1 }}
+          pattern: part-*
+          path: out/parts1
+          merge-multiple: true
+      - name: Parts run 2
+        if: github.event.inputs.part_run_2 != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.inputs.part_run_2 }}
+          pattern: part-*
+          path: out/parts2
+          merge-multiple: true
+      - name: Parts run 3
+        if: github.event.inputs.part_run_3 != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.inputs.part_run_3 }}
+          pattern: part-*
+          path: out/parts3
+          merge-multiple: true
+      - name: Splice
+        run: |
+          echo "base: $(ls out/frames | wc -l)"
+          for d in out/parts1 out/parts2 out/parts3; do [ -d "$d" ] && cp -f "$d"/*.jpg out/frames/ 2>/dev/null || true; done
+          echo "after: $(ls out/frames | wc -l)"
+          missing=0; for i in $(seq 0 7199); do f=$(printf 'f%05d.jpg' $i); [ -f "out/frames/$f" ] || missing=$((missing+1)); done
+          echo "missing frames: $missing"
+      - name: Encode
+        run: bash scripts/render_all.sh --encode-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oldboy-mv-mp4
+          path: out/oldboy-mv.mp4
+          if-no-files-found: error
