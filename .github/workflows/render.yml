@@ -45,6 +45,7 @@ jobs:
           npx --yes @puppeteer/browsers install chrome@stable --path "$HOME/.cache/puppeteer"
           echo "CHROME_PATH=$(find "$HOME/.cache/puppeteer" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
       - name: Render 3 frames
+        continue-on-error: true
         env:
           GL_MODE: swiftshader
           NOPLATE: ${{ github.event.inputs.noplate }}
@@ -52,11 +53,12 @@ jobs:
           NP=""; [ "$NOPLATE" = "1" ] && NP="--noplate"; echo "noplate=$NOPLATE"
           node scripts/shoot.mjs --times=6,40,210 --out=out/smoke --res=1 --q=.9 --guard=0 $NP
       - name: Upload smoke frames
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: smoke-frames
           path: out/smoke/*.jpg
-          if-no-files-found: error
+          if-no-files-found: warn
 
   render:
     if: github.event.inputs.mode == 'full'

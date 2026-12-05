@@ -178,6 +178,7 @@ for (const job of todo) {
     catch (e) {
       ms = Date.now() - a; err = e;
       console.log(`[retry ${attempt + 1}/${RETRIES}] ${job.label ?? 'frame ' + job.frame} failed after ${ms} ms: ${String(e.message).split('\n')[0]}`);
+      console.log('[stack] ' + String(e.stack || e).split('\n').slice(0, 6).join(' | ').slice(0, 900));
       await dropPage();                                        // a fresh context is the only reliable cure
       if (attempt < RETRIES) { retried++; await sleep(2000); }
     }
