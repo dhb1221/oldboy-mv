@@ -194,7 +194,12 @@ function centred(pts, draw) {
   }
   if (!pts.length) return;
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  try {
+    for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  } catch (e) {
+    let dump = '?'; try { dump = JSON.stringify(pts).slice(0, 200); } catch { dump = String(pts).slice(0, 200); }
+    throw new Error('centred(): cannot iterate pts ' + Object.prototype.toString.call(pts) + ' keys=' + Object.keys(pts || {}).join(',') + ' ' + dump);
+  }
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   // p5.brush reads the matrix of whatever it is drawing into. While a static plate bakes that is the plate
   // graphics, which has transform methods but not its own push/pop, so the centring is applied and undone
