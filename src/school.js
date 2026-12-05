@@ -90,10 +90,10 @@ function rubber(t, x, y, s = 1) {
 function earphoneCord(t, x0, y0, x1, y1, k = 1) {
   const P = [];
   for (let i = 0; i <= 8; i++) {
-    const u = i / 8, sag = Math.sin(u * Math.PI) * 46 * (1 + .06 * Math.sin(t * 2));
+    const u = i / 8, sag = Math.sin(u * Math.PI) * 64 * (1 + .06 * Math.sin(t * 2));
     P.push([lerp(x0, x1, u), lerp(y0, y1, u) + sag]);
   }
-  inkLine(through(P, 4), 3.2, '#3E3328', 'ink', .4);
+  inkLine(through(P, 4), 2, '#3E3328', 'inkfine', .45);
   paint(ellPts(x0, y0, 9, 11, 10), { wash: '#3E3328', ink: null });
   paint(ellPts(x1, y1, 9, 11, 10), { wash: '#3E3328', ink: null });
   for (let i = 0; i < 3; i++) {

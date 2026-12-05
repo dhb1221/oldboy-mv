@@ -38,7 +38,7 @@ shots([[0, function (t, lt, dur) {
   himAdult(560 + 26 * lean, 930, 33, t, {
     key: 'a',
     emo: emo,
-    face: { lookX: lerp(lerp(.5, .1, reach), .9, gazeUp), lookY: lerp(lerp(.5, .2, reach), -.35, gazeUp), mouth: lt > 12 && lt < 14 ? 'wobble' : 'flat', blush: .25, lid: .15 + .1 * Math.sin(t * .5) },
+    face: { lookX: lerp(lerp(.5, .1, reach), .9, gazeUp), lookY: lerp(lerp(.5, .2, reach), -.35, gazeUp), mouth: lt > 12 && lt < 14 ? 'wobble' : 'flat', blush: .25, lid: .15 + .1 * Math.sin(t * .5), emote: null },
     pose: { rot: -.05 * lean, sq: .02 * lean, aR: -1.15 * reach, aL: .12 * hold }
   });
 
