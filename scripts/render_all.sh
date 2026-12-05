@@ -26,7 +26,7 @@ SEG="${SEG:-240}"        # frames per shoot.mjs call (each call restarts the bro
 GUARD="${GUARD:-700}"    # MB of MemAvailable we insist on before starting a segment
 FRAMES="${FRAMES:-out/frames}"
 MP4="${MP4:-out/oldboy-mv.mp4}"
-AUDIO="assets/song.flac"
+AUDIO="assets/song.m4a"
 MIN=6000                 # bytes; smaller than this is a blank/black JPEG, not a frame
 TOTAL=7200               # 300 s * 24 fps
 

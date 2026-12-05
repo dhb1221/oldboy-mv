@@ -14,7 +14,7 @@ bash scripts/render_all.sh
 ```
 
 它会：按 14 个镜头的时间区间分块 → 每块调 `scripts/shoot.mjs` 渲缺失的帧到 `out/frames/f%05d.jpg`
-→ 全部齐了之后 ffmpeg 合成 `out/oldboy-mv.mp4`（24 fps，`assets/song.flac`，300 s）。
+→ 全部齐了之后 ffmpeg 合成 `out/oldboy-mv.mp4`（24 fps，`assets/song.m4a`，300 s）。
 中途 Ctrl-C、崩溃、被系统杀掉都没关系：**再跑同一条命令就接着渲**。
 
 先看看还差多少帧（不渲染、不开浏览器，很安全）：
@@ -138,7 +138,7 @@ S9 178.00 / S10 196.46 / S11 215.40 / S12 241.82 / S13 268.35 / S14 285.00（末
 
 ### 只用帧合成
 ```bash
-ffmpeg -y -framerate 24 -i out/frames/f%05d.jpg -i assets/song.flac \
+ffmpeg -y -framerate 24 -i out/frames/f%05d.jpg -i assets/song.m4a \
   -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest \
   -movflags +faststart -t 300 out/oldboy-mv.mp4
 ```
@@ -195,6 +195,6 @@ node scripts/shoot.mjs --from=0 --to=5 --out=out/probe --res=.5 --q=.9
   乘/缩 `RS`**；`drawWorld()` 里用 `scale(RS); translate(-W/2,-H/2)` 那套世界坐标本来就是对的，别动。
 - 不要在 `draw()` 里加 `background()`：纸纹是逐帧 `image(paperG, 0, 0)` 铺的，加背景会盖掉纸。
 - 正式出片建议 `--res=1`（内存吃得下时），此时 `RS=1`，上面那些 `RS` 分支自动退化成无操作。
-- 音乐 `assets/song.flac` 全曲 300.0 s，BPM 71.8（拍长 0.8357 s，offset 0.06）。这些只影响镜头内部的
+- 音乐 `assets/song.m4a` 全曲 300.0 s，BPM 71.8（拍长 0.8357 s，offset 0.06）。这些只影响镜头内部的
   节奏设计；帧是按 24 fps 均匀采样的，不需要对拍，所以 `render_all.sh` 不读 `src/config.js`。
 - `out/frames/` 与 `render.mjs --frames` 是同一套命名（`f%05d.jpg`），两个工具可以互相续渲。

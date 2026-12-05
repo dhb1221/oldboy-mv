@@ -43,7 +43,7 @@ git remote set-url origin https://github.com/<你的用户名>/oldboy-mv.git
 
 - `noplate = 1`（CI 的软件 GL 建不起第二个 WebGL 上下文时的稳妥选择）
 - 14 个 job 并行，每个 job 渲一个镜头，渲完上传 `frames-N` artifact
-- 最后一个 `encode` job 把 14 份帧合起来，用 ffmpeg + `assets/song.flac` 合成
+- 最后一个 `encode` job 把 14 份帧合起来，用 ffmpeg + `assets/song.m4a` 合成
   `out/oldboy-mv.mp4`（24 fps、300 秒、H.264）
 
 在 `encode` 的 Artifacts 里下载 `oldboy-mv-mp4`。
