@@ -85,6 +85,7 @@ jobs:
           NOPLATE: ${{ github.event.inputs.noplate }}
           GUARD: "0"
           SEG: "240"
+          CHUNK: "240"
         run: bash scripts/render_all.sh --from-shot=${{ matrix.shot }} --to-shot=${{ matrix.shot }} --no-encode
       - name: Report failures
         if: always()
