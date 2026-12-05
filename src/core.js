@@ -189,6 +189,9 @@ function ribbon(P, w0, w1 = w0) {
 // p5.brush 2.2.3 loses strokes drawn far from the origin under a zoomed camera (from zoom ~2, an outline or a line
 // leaves only a dot at its first vertex), so every shape and line is drawn around its own centre.
 function centred(pts, draw) {
+  if (!pts || typeof pts[Symbol.iterator] !== 'function') {
+    throw new Error('centred(): pts is ' + typeof pts + ' — ' + JSON.stringify(pts).slice(0, 140));
+  }
   if (!pts.length) return;
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }

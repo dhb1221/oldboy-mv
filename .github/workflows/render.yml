@@ -51,7 +51,7 @@ jobs:
           NOPLATE: ${{ github.event.inputs.noplate }}
         run: |
           NP=""; [ "$NOPLATE" = "1" ] && NP="--noplate"; echo "noplate=$NOPLATE"
-          node scripts/shoot.mjs --times=6,40,210 --out=out/smoke --res=1 --q=.9 --guard=0 $NP
+          node scripts/shoot.mjs --times=210,6,40,60,90 --out=out/smoke --res=1 --q=.9 --guard=0 --chunk=5 $NP
       - name: Upload smoke frames
         if: always()
         uses: actions/upload-artifact@v4
