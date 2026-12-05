@@ -19,7 +19,7 @@ const RM = { wx: 1210, wy: 150, ww: 480, wh: 470, deskX: 700, deskW: 640, deskY:
 // every shot in the same state shares one plate.
 const roomDim = o => ((o.dim || 0) >= .5 ? 1 : 0);
 function roomShell(t, o = {}) {
-  if (!plate('room:bg:' + roomDim(o) + (o.cool || ''), 0, 0, W, H, () => roomBody(o))) roomBody(o);
+  if (!plate('room:bg:' + roomDim(o) + (o.cool || ''), -560, -640, W + 1120, H + 1280, () => roomBody(o))) roomBody(o);
   moonglow(t, o);
 }
 
@@ -27,17 +27,17 @@ function roomShell(t, o = {}) {
 function roomBody(o = {}) {
   const dim = roomDim(o);
   // wall
-  paint(rectPts(80, 20, 1760, 760, 4), { wash: mixCol(OC.wall, o.cool || '#1A1730', dim), tex: .6, border: .25, ink: null });
-  paint(rectPts(80, 520, 1760, 260, 3), { wash: OC.wallDk, washOp: 120 + 60 * dim, tex: .5, ink: null, bleed: .05 });
+  paint(rectPts(-600, -680, 3200, 1460, 4), { wash: mixCol(OC.wall, o.cool || '#1A1730', dim), tex: .6, border: .25, ink: null });
+  paint(rectPts(-600, 480, 3200, 300, 3), { wash: OC.wallDk, washOp: 120 + 60 * dim, tex: .5, ink: null, bleed: .05 });
   // wainscot line
   inkLine([[80, 700], [1840, 700]], 2.2, '#241F33', 'inkfine', .2);
   // wall cracks + a few hanging marks
   inkLine([[420, 120], [446, 196], [430, 258], [462, 330]], 2, '#241F33', 'inkfine', .6);
   inkLine([[1580, 96], [1556, 168]], 2, '#241F33', 'inkfine', .6);
   // floor
-  paint(rectPts(80, 768, 1760, 360, 4), { wash: OC.floor, tex: .75, border: .3, ink: null });
-  for (let y = 792; y < 1160; y += 36) {
-    inkLine([[20, y], [1900, y + jit(2)]], 1.5, '#432B1D', 'inkfine', .25);
+  paint(rectPts(-600, 768, 3200, 1000, 4), { wash: OC.floor, tex: .75, border: .3, ink: null });
+  for (let y = 792; y < 1720; y += 36) {
+    inkLine([[-620, y], [2600, y + jit(2)]], 1.5, '#432B1D', 'inkfine', .25);
   }
   for (let i = 0; i < 12; i++) {
     const x = 120 + i * 150;
@@ -265,9 +265,9 @@ function dustMotes(t, n, x0, y0, x1, y1, seed = 0) {
 // ---------- cast ----------
 // Adult Clawd: worn clay, a scarf, a chipped shoulder.
 function scarf(u, sw, t) {
-  const P = [[-4.6 * u, -6.9 * u], [-1.6 * u, -6.2 * u], [1.6 * u, -6.35 * u], [4.7 * u, -6.95 * u]];
-  paint(ribbon(P, 1.5 * u), { wash: '#7E3B4A', tex: .35, border: .2, ink: '#2A1C24', sw: sw * .9 });
-  const tail = [[4.2 * u, -6.7 * u], [5.4 * u, -5.2 * u], [5.0 * u, -3.6 * u]];
+  const P = [[-4.7 * u, -7.5 * u], [-1.6 * u, -7.0 * u], [1.6 * u, -7.05 * u], [4.7 * u, -7.55 * u]];
+  paint(ribbon(P, 1.15 * u), { wash: '#7E3B4A', tex: .35, border: .2, ink: '#2A1C24', sw: sw * .9 });
+  const tail = [[4.3 * u, -7.4 * u], [5.4 * u, -5.6 * u], [5.0 * u, -4.0 * u]];
   const sw2 = Math.sin(t * 1.1) * .18 * u;
   paint(ribbon([[4.2 * u, -6.7 * u], [5.3 * u + sw2, -5.0 * u], [5.0 * u + sw2 * 1.4, -3.4 * u]], 1.1 * u, .8 * u), { wash: '#7E3B4A', tex: .35, border: .2, ink: '#2A1C24', sw: sw * .8 });
 }

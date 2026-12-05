@@ -22,7 +22,7 @@ shots([[196.46, function (t, lt, dur) {
   // him, big, standing in the dark — the block is his own body
   himAdult(960, 1010, 64, t, {
     key: 's10a', emo: 'sad',
-    face: { lookX: .35 * (1 - stop), lookY: .5 * stop, eyes: stop > .5 ? 'narrow' : 'normal', mouth: 'flat', lid: .3 },
+    face: { lookX: .35 * (1 - stop), lookY: .5 * stop, eyes: stop > .5 ? 'narrow' : 'normal', mouth: 'flat', lid: .3, emote: null },
     pose: { rot: -.02 }
   });
   // the shaved plane on his right shoulder, a flat facet
