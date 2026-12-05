@@ -45,7 +45,7 @@ shots([[196.46, function (t, lt, dur) {
   // curls of shavings
   for (let i = 0; i < 5; i++) {
     const cx = 1180 + 60 * Math.sin(i * 2 + t * .8), cy = 860 + i * 34 + 120 * cut * (1 + i * .2);
-    inkLine(arcPt(cx, cy, 46, 20, -1.4 - i * .5), 6, '#C9A882', 'ink', .4);
+    inkLine(arcLine(cx, cy, 46, 20, -1.4 - i * .5, -1.4 - i * .5 + 1.7), 3, '#C9A882', 'inkfine', .4);
   }
   if (touch > 0) {
     // hand drawn up to his chest, the light under it

@@ -68,9 +68,9 @@ shots([[140.34, function (t, lt, dur) {
       paint(starPts(sx, sy, 26, 10, 5, .3 * Math.sin(t)), { fill: '#FFF6DC', fillOp: 240, ink: '#E8C98A', sw: 2 });
       if (climb > .5) {
         const a = (climb - .5) / .5;
-        inkLine(arcPt(sx, sy + 2, 9 * a, 6 * a, -2.6), 2.2, '#A9765E', 'inkfine', .3);
-        inkLine(arcPt(sx - 6, sy - 5, 3 * a, 2 * a, -2.4), 1.8, '#A9765E', 'inkfine', .3);
-        inkLine(arcPt(sx + 6, sy - 5, 3 * a, 2 * a, -2.4), 1.8, '#A9765E', 'inkfine', .3);
+        inkLine(arcLine(sx, sy + 2, 9 * a, 6 * a, -2.6, -1.5), 2.2, '#A9765E', 'inkfine', .3);
+        inkLine(arcLine(sx - 6, sy - 5, 3 * a, 2 * a, -2.4, -1.7), 1.8, '#A9765E', 'inkfine', .3);
+        inkLine(arcLine(sx + 6, sy - 5, 3 * a, 2 * a, -2.4, -1.7), 1.8, '#A9765E', 'inkfine', .3);
       }
     }
     camEnd();
@@ -81,7 +81,7 @@ shots([[140.34, function (t, lt, dur) {
     cityFar(t, { y: 1080, moon: false });
     const px = 940, py = 800;
     paint(ellPts(px, py, 250, 130, 22), { wash: '#B96A52', tex: .35, ink: '#4A2A20', sw: 4 });
-    for (let i = 0; i < 4; i++) inkLine(arcPt(px - 90 + i * 60, py + 40, 46, 30, -2.2), 3, '#8A4A38', 'inkfine', .3);
+    for (let i = 0; i < 4; i++) inkLine(arcLine(px - 90 + i * 60, py + 40, 46, 30, -2.2, -1.1), 3, '#8A4A38', 'inkfine', .3);
     // faint old scars across the palm
     for (let i = 0; i < 3; i++) inkLine([[px - 120 + i * 90, py - 60], [px - 60 + i * 90, py + 52]], 3, '#8A4A38', 'inkfine', .25);
     // fingers, drawn as a fan of soft strokes
@@ -96,9 +96,9 @@ shots([[140.34, function (t, lt, dur) {
     const sy = lerp(300, py - 20, ease(seg(lt, 13.4, 15.3)));
     glow(px, sy, 320 * s, '#FFF1C8', .45);
     paint(starPts(px, sy, 62, 24, 5, .2 * Math.sin(t)), { fill: '#FFF6DC', fillOp: 245, ink: '#E8C98A', sw: 3 });
-    inkLine(arcPt(px, sy + 6, 16, 11, -2.6), 3.6, '#A9765E', 'inkfine', .3);
-    inkLine(arcPt(px - 12, sy - 10, 5, 4, -2.4), 3, '#A9765E', 'inkfine', .3);
-    inkLine(arcPt(px + 12, sy - 10, 5, 4, -2.4), 3, '#A9765E', 'inkfine', .3);
+    inkLine(arcLine(px, sy + 6, 16, 11, -2.6, -1.4), 3.6, '#A9765E', 'inkfine', .3);
+    inkLine(arcLine(px - 12, sy - 10, 5, 4, -2.4, -1.6), 3, '#A9765E', 'inkfine', .3);
+    inkLine(arcLine(px + 12, sy - 10, 5, 4, -2.4, -1.6), 3, '#A9765E', 'inkfine', .3);
     if (land > 0) for (let i = 0; i < 14; i++) {
       const a = -Math.PI * (.1 + .8 * i / 13), r0 = 90 + 20 * spill, r1 = r0 + 150 * spill + 26 * Math.sin(t * 2 + i);
       inkLine([[px + Math.cos(a) * r0, py - 10 + Math.sin(a) * r0], [px + Math.cos(a) * r1, py - 10 + Math.sin(a) * r1]], 3, '#FFF1C8', 'inkfine', .2);

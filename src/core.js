@@ -62,6 +62,12 @@ const ring = (t, evs, k = 6, w = 18) => evs.reduce((s, e) => s + spring(t, e, k,
 const onTwos = t => Math.floor(t * 12 + 1e-6) / 12;
 // Point on a thrown or jumping arc from p0 to p1, peaking h px above the straight line; k = 0..1 along the flight.
 const arcPt = (p0, p1, h, k) => [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) - h * 4 * k * (1 - k)];
+// Points along an elliptical arc (radians a0→a1): curved marks like shavings, knuckle lines, a smile drawn by hand.
+function arcLine(cx, cy, rx, ry, a0, a1, n = 9) {
+  const out = [];
+  for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n); out.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+  return out;
+}
 // A hop that takes off at t0 and lands at t1, h body units high: crouch (anticipation), stretch on takeoff,
 // round at the top, squash on landing and spring back. Returns { dy, sq } to spread into clawd().
 function jump(t, t0, t1, h = 3) {
