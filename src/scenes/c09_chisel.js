@@ -3,7 +3,12 @@
 function woodGrain(t, x, y, w, h, col, o = {}) {
   paint(rectPts(x, y, w, h, 3), { wash: col, tex: .5, ink: null });
   for (let i = 0; i < Math.floor(h / 16); i++) {
-    inkLine([[x + 10, y + 8 + i * 16], [x + w - 10, y + 6 + i * 16 + 4 * Math.sin(i * .7 + t * .3)]], 1.6, '#8A6A48', 'inkfine', .3);
+    inkLine([[x + 10, y + 8 + i * 16], [x + w - 10, y + 6 + i * 16 + 4 * Math.sin(i * .7 + t * .3)]], 2.2, '#6B3A28', 'inkfine', .45);
+  }
+  for (let i = 0; i < 3; i++) {
+    const kx = x + w * (.3 + .22 * i), ky = y + h * (.34 + .2 * i);
+    paint(ellPts(kx, ky, 22, 13, 14), { wash: '#5E3324', washOp: 210, ink: '#4A2418', sw: 2 });
+    paint(ellPts(kx, ky, 9, 6, 12), { wash: '#3E2016', ink: null });
   }
 }
 
@@ -22,7 +27,7 @@ shots([[196.46, function (t, lt, dur) {
   // him, big, standing in the dark — the block is his own body
   himAdult(960, 1010, 64, t, {
     key: 's10a', emo: 'sad',
-    face: { lookX: .35 * (1 - stop), lookY: .5 * stop, eyes: stop > .5 ? 'narrow' : 'normal', mouth: 'flat', lid: .3, emote: null },
+    face: { lookX: .55 * (1 - stop) + .18, lookY: .62 * (1 - touch), eyes: stop > .5 ? 'narrow' : 'normal', mouth: lt > 9.4 && lt < 11 ? 'wobble' : 'flat', lid: .25, emote: null },
     pose: { rot: -.02 }
   });
   // the shaved plane on his right shoulder, a flat facet
@@ -42,6 +47,14 @@ shots([[196.46, function (t, lt, dur) {
   const by = lerp(700, 790, seg(lt, 0, 5)) - 6 * Math.sin(t * .9);
   paint([[bx, by], [bx + 160, by + 26], [bx + 150, by + 70], [bx - 8, by + 44]], { wash: '#8A94A8', tex: .3, ink: '#2A2438', sw: 2.6 });
   paint(rectPts(bx + 150, by + 26, 150, 44, 2), { wash: '#8A6039', tex: .4, ink: '#3A2418', sw: 2.6 });
+  // his hand on the handle: he is the one holding the blade to himself
+  if (out > .25) {
+    const hx = bx + 250, hy = by + 52;
+    paint(ellPts(hx, hy, 46, 32, 14), { wash: '#B96A52', tex: .3, ink: '#4A2A20', sw: 2.4 });
+    for (let i = 0; i < 3; i++) {
+      inkLine(arcLine(hx - 14 + i * 12, hy - 12, 12, 8, -1.2, .3), 2.4, '#7A3A2C', 'inkfine', .3);
+    }
+  }
   // curls of shavings
   for (let i = 0; i < 5; i++) {
     const cx = 1180 + 60 * Math.sin(i * 2 + t * .8), cy = 860 + i * 34 + 120 * cut * (1 + i * .2);
