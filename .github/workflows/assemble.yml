@@ -56,12 +56,16 @@ jobs:
           pattern: part-*
           path: out/parts3
           merge-multiple: true
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Splice
         run: |
           echo "base: $(ls out/frames | wc -l)"
           for d in out/parts1 out/parts2 out/parts3; do [ -d "$d" ] && cp -f "$d"/*.jpg out/frames/ 2>/dev/null || true; done
           echo "after: $(ls out/frames | wc -l)"
           missing=0; for i in $(seq 0 7199); do f=$(printf 'f%05d.jpg' $i); [ -f "out/frames/$f" ] || missing=$((missing+1)); done
+          # holes: hold the previous frame so the concat never skips a timestamp
+          for i in $(seq 1 7199); do f=$(printf 'f%05d.jpg' $i); p=$(printf 'f%05d.jpg' $((i-1))); [ -f "out/frames/$f" ] || cp -f "out/frames/$p" "out/frames/$f"; done
           echo "missing frames: $missing"
       - name: Encode
         run: bash scripts/render_all.sh --encode-only
